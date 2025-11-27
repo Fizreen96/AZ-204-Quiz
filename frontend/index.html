@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ-204 Practice Exam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-text {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            border-color: #4299e1;
+            background: #f8fdff;
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            margin-top: 2px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .nav-btn, .submit-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: #4299e1;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .submit-btn {
+            background: #48bb78;
+            color: white;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .question-number {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .question-number.active {
+            border-color: #4299e1;
+            background: #4299e1;
+            color: white;
+        }
+
+        .question-number.answered {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .results {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .score-card {
+            margin-bottom: 30px;
+        }
+
+        .score-card.passed {
+            border-left: 6px solid #48bb78;
+        }
+
+        .score-card.failed {
+            border-left: 6px solid #e53e3e;
+        }
+
+        .retry-btn {
+            background: #4299e1;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>AZ-204 Practice Exam</h1>
+            <div class="quiz-info">
+                <span id="question-counter">Question 1 of 50</span>
+                <span id="answered-counter">Answered: 0/50</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </header>
+
+        <div id="error-banner" class="error" style="display: none;"></div>
+
+        <div class="main-content">
+            <div id="question-section">
+                <!-- Question content will be loaded here -->
+            </div>
+
+            <div class="sidebar">
+                <div class="question-navigator">
+                    <h4>Question Navigator</h4>
+                    <div class="question-grid" id="question-grid">
+                        <!-- Question numbers will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let quizCompleted = false;
+
+        // Load questions when page loads
+        document.addEventListener('DOMContentLoaded', loadQuestions);
+
+        async function loadQuestions() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE_URL}/questions/random?count=50`);
+                if (!response.ok) {
+                    throw new Error('Failed to load questions. Make sure the backend is running on port 5000.');
+                }
+                const data = await response.json();
+                questions = data.questions;
+                userAnswers = {};
+                quizCompleted = false;
+                currentQuestionIndex = 0;
+                updateUI();
+                createQuestionGrid();
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('question-section').innerHTML = `
+                <div class="loading">
+                    <h2>Loading AZ-204 Questions...</h2>
+                    <p>Please wait while we prepare your exam.</p>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            document.getElementById('error-banner').style.display = 'block';
+            document.getElementById('error-banner').textContent = message;
+            
+            document.getElementById('question-section').innerHTML = `
+                <div class="loading">
+                    <h2>Error Loading Questions</h2>
+                    <p>${message}</p>
+                    <button class="retry-btn" onclick="loadQuestions()">Try Again</button>
+                </div>
+            `;
+        }
+
+        function updateUI() {
+            if (quizCompleted) {
+                showResults();
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            const progress = (Object.keys(userAnswers).length / questions.length) * 100;
+
+            // Update counters
+            document.getElementById('question-counter').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            document.getElementById('answered-counter').textContent = 
+                `Answered: ${Object.keys(userAnswers).length}/${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+
+            // Update question content
+            let optionsHTML = '';
+            if (currentQuestion.type === 'multiple_choice' && currentQuestion.options.length > 0) {
+                optionsHTML = currentQuestion.options.map(opt => `
+                    <label class="option-label">
+                        <input type="radio" name="question-${currentQuestion.id}" 
+                               value="${opt.letter}" 
+                               ${userAnswers[currentQuestion.id] === opt.letter ? 'checked' : ''}
+                               onchange="handleAnswer(${currentQuestion.id}, '${opt.letter}')">
+                        <span class="option-text"><strong>${opt.letter}.</strong> ${opt.text}</span>
+                    </label>
+                `).join('');
+            }
+
+            document.getElementById('question-section').innerHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <h3>Question ${currentQuestion.id}</h3>
+                        <span class="question-type">${currentQuestion.type}</span>
+                    </div>
+                    
+                    <div class="question-text">
+                        ${currentQuestion.text.split('\n').map(line => `<p>${line}</p>`).join('')}
+                    </div>
+                    
+                    ${optionsHTML ? `<div class="options-container">${optionsHTML}</div>` : ''}
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" onclick="handlePrevious()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
+                            ← Previous
+                        </button>
+                        
+                        ${currentQuestionIndex === questions.length - 1 ? 
+                            `<button class="submit-btn" onclick="handleSubmit()">Submit Exam</button>` :
+                            `<button class="nav-btn" onclick="handleNext()">Next →</button>`
+                        }
+                    </div>
+                </div>
+            `;
+
+            // Update question grid
+            updateQuestionGrid();
+        }
+
+        function createQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const button = document.createElement('button');
+                button.className = 'question-number';
+                button.textContent = index + 1;
+                button.onclick = () => navigateToQuestion(index);
+                grid.appendChild(button);
+            });
+            
+            updateQuestionGrid();
+        }
+
+        function updateQuestionGrid() {
+            const buttons = document.querySelectorAll('.question-number');
+            buttons.forEach((button, index) => {
+                button.classList.remove('active', 'answered');
+                if (index === currentQuestionIndex) {
+                    button.classList.add('active');
+                }
+                if (userAnswers[questions[index].id]) {
+                    button.classList.add('answered');
+                }
+            });
+        }
+
+        function handleAnswer(questionId, answer) {
+            userAnswers[questionId] = answer;
+            updateUI();
+        }
+
+        function handleNext() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                updateUI();
+            }
+        }
+
+        function handlePrevious() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateUI();
+            }
+        }
+
+        function navigateToQuestion(index) {
+            currentQuestionIndex = index;
+            updateUI();
+        }
+
+        async function handleSubmit() {
+            if (Object.keys(userAnswers).length !== questions.length) {
+                const confirmSubmit = confirm(
+                    `You have answered ${Object.keys(userAnswers).length} out of ${questions.length} questions. Are you sure you want to submit?`
+                );
+                if (!confirmSubmit) return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/questions/validate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ answers: userAnswers }),
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to submit answers');
+                }
+                
+                const results = await response.json();
+                showResults(results);
+            } catch (error) {
+                showError('Failed to submit answers. Please try again.');
+            }
+        }
+
+        function showResults(results) {
+            quizCompleted = true;
+            
+            document.getElementById('question-section').innerHTML = `
+                <div class="results">
+                    <h1>AZ-204 Practice Exam Results</h1>
+                    
+                    <div class="score-card ${results.passed ? 'passed' : 'failed'}">
+                        <h2>${results.passed ? '🎉 Congratulations! You Passed! 🎉' : '❌ Keep Practicing!'}</h2>
+                        <h3>Score: ${results.score}/${results.total} (${results.percentage}%)</h3>
+                        <p>
+                            ${results.passed ? 
+                                'You have achieved the passing score! Ready for the real exam.' :
+                                'You need more practice. Review the questions and try again.'
+                            }
+                        </p>
+                    </div>
+                    
+                    <button class="retry-btn" onclick="loadQuestions()">Take Another Practice Test</button>
+                </div>
+            `;
+        }
+    </script>
+    <!-- Upload Interface (initially hidden) -->
+    <div id="upload-section" style="display: none; background: white; padding: 20px; border-radius: 12px; margin-top: 20px;">
+        <h3>Upload Questions</h3>
+        <textarea id="question-json" placeholder='Paste questions in JSON format: [{"id": 1, "text": "...", "options": [...], "answer": "A"}]'
+                  style="width: 100%; height: 300px; margin: 10px 0; padding: 10px; font-family: monospace;"></textarea>
+        <div>
+            <button onclick="uploadQuestions()" class="nav-btn">Upload Questions</button>
+            <button onclick="hideUpload()" class="nav-btn" style="background: #666;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Add Upload button to header -->
+    <script>
+        // Add upload button to header
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('header');
+            const uploadBtn = document.createElement('button');
+            uploadBtn.textContent = '📤 Upload Questions';
+            uploadBtn.className = 'nav-btn';
+            uploadBtn.style.marginLeft = '10px';
+            uploadBtn.onclick = showUpload;
+            header.querySelector('.quiz-info').appendChild(uploadBtn);
+        });
+
+        function showUpload() {
+            document.getElementById('upload-section').style.display = 'block';
+        }
+
+        function hideUpload() {
+            document.getElementById('upload-section').style.display = 'none';
+        }
+
+        async function uploadQuestions() {
+            const jsonText = document.getElementById('question-json').value;
+
+            try {
+                const questions = JSON.parse(jsonText);
+
+                const response = await fetch(`${API_BASE_URL}/api/questions/upload`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ questions: questions }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Upload failed');
+                }
+
+                const result = await response.json();
+                alert(`Success! ${result.message}\nTotal questions: ${result.total_questions}`);
+                hideUpload();
+                loadQuestions(); // Reload questions
+
+            } catch (error) {
+                alert('Error uploading questions: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

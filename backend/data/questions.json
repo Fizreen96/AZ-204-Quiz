@@ -1,0 +1,1003 @@
+[
+    {
+      "id": 1,
+      "text": "You have two Hyper-V hosts named Host1 and Host2. Host1 has an Azure virtual machine named VM1 that was deployed by using a custom Azure Resource Manager template. You need to move VM1 to Host2. What should you do?",
+      "options": [
+        {"letter": "A", "text": "From the Update management blade, click Enable."},
+        {"letter": "B", "text": "From the Overview blade, move VM1 to a different subscription."},
+        {"letter": "C", "text": "From the Redeploy blade, click Redeploy."},
+        {"letter": "D", "text": "From the Profile blade, modify the usage location."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "When you redeploy a VM, it moves the VM to a new node within the Azure infrastructure and then powers it back on, retaining all your configuration options and associated resources."
+    },
+    {
+      "id": 2,
+      "text": "You have downloaded an Azure Resource Manager template to deploy numerous virtual machines. The template is based on a current virtual machine, but must be adapted to reference an administrative password. You need to make sure that the password is not stored in plain text. You are preparing to create the necessary components to achieve your goal.",
+      "options": [
+        {"letter": "A", "text": "An Azure Key Vault"},
+        {"letter": "B", "text": "An Azure Storage account"},
+        {"letter": "C", "text": "Azure Active Directory (AD) Identity Protection"},
+        {"letter": "D", "text": "An access policy"},
+        {"letter": "E", "text": "An Azure policy"},
+        {"letter": "F", "text": "A backup policy"}
+      ],
+      "answer": "A,D",
+      "type": "drag_drop",
+      "explanation": "Using Key Vault we create a secret containing our Password. Using an Access Policy we allow access to the previously created secret."
+    },
+    {
+      "id": 3,
+      "text": "Your company has an Azure Kubernetes Service (AKS) cluster that you manage from an Azure AD-joined device. The cluster is located in a resource group. Developers have created an application named MyApp. MyApp was packaged into a container image. You need to deploy the YAML manifest file for the application. Solution: You install the Azure CLI on the device and run the kubectl apply -f myapp.yaml command. Does this meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "kubectl apply -f myapp.yaml applies a configuration change to a resource from a file or stdin."
+    },
+    {
+      "id": 4,
+      "text": "Your company has an Azure Kubernetes Service (AKS) cluster that you manage from an Azure AD-joined device. The cluster is located in a resource group. Developers have created an application named MyApp. MyApp was packaged into a container image. You need to deploy the YAML manifest file for the application. Solution: You install the docker client on the device and run the docker run -it microsoft/azure-cli:0.10.17 command. Does this meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "docker run -it microsoft/azure-cli:0.10.17 is no k8s command"
+    },
+    {
+      "id": 5,
+      "text": "Your company has a web app named WebApp1. You use the Weblobs SDK to design a triggered App Service background task that automatically invokes a function in the code every time new data is received in a queue. You are preparing to configure the service processes a queue data item. Which of the following is the service you should use?",
+      "options": [
+        {"letter": "A", "text": "Logic Apps"},
+        {"letter": "B", "text": "Weblobs"},
+        {"letter": "C", "text": "Flow"},
+        {"letter": "D", "text": "Functions"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "You use the Weblobs SDK to design a triggered App Service background task. Usually you'll host the Weblobs SDK in Azure Weblobs, but you can also run your jobs in a Worker Role."
+    },
+    {
+      "id": 6,
+      "text": "Your company has an Azure subscription. You need to deploy a number of Azure virtual machines to the subscription by using Azure Resource Manager (ARM) templates. The virtual machines will be included in a single availability set. You need to ensure that the ARM template allows for as many virtual machines as possible to remain accessible in the event of fabric failure or maintenance. Which of the following is the value that you should configure for the platformFaultDomainCount property?",
+      "options": [
+        {"letter": "A", "text": "10"},
+        {"letter": "B", "text": "30"},
+        {"letter": "C", "text": "Min Value"},
+        {"letter": "D", "text": "Max Value"}
+      ],
+      "answer": "D",
+      "type": "multiple_choice",
+      "explanation": "The number of fault domains for managed availability sets varies by region - either two or three per region."
+    },
+    {
+      "id": 7,
+      "text": "Your company has an Azure subscription. You need to deploy a number of Azure virtual machines to the subscription by using Azure Resource Manager (ARM) templates. The virtual machines will be included in a single availability set. You need to ensure that the ARM template allows for as many virtual machines as possible to remain accessible in the event of fabric failure or maintenance. Which of the following is the value that you should configure for the platformUpdateDomainCount property?",
+      "options": [
+        {"letter": "A", "text": "10"},
+        {"letter": "B", "text": "20"},
+        {"letter": "C", "text": "30"},
+        {"letter": "D", "text": "40"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Each availability set can be configured with up to three fault domains and twenty update domains."
+    },
+    {
+      "id": 8,
+      "text": "You are creating an Azure Cosmos DB account that makes use of the SQL API. Data will be added to the account every day by a web application. You need to ensure that an email notification is sent when information is received from IoT devices, and that compute cost is reduced. You decide to deploy a function app. Which of the following should you configure the function app to use?",
+      "options": [
+        {"letter": "A", "text": "Azure Cosmos DB connector"},
+        {"letter": "B", "text": "SendGrid action"},
+        {"letter": "C", "text": "Consumption plan"},
+        {"letter": "D", "text": "Azure Event Hubs binding"},
+        {"letter": "E", "text": "SendGrid binding"}
+      ],
+      "answer": "C,E",
+      "type": "drag_drop",
+      "explanation": "Consumption plan reduces compute cost and SendGrid binding enables email notifications."
+    },
+    {
+      "id": 9,
+      "text": "You company has an on-premises deployment of MongoDB, and an Azure Cosmos DB account that makes use of the MongoDB API. You need to devise a strategy to migrate MongoDB to the Azure Cosmos DB account. You include the Data Management Gateway tool in your migration strategy.",
+      "options": [
+        {"letter": "A", "text": "No change required"},
+        {"letter": "B", "text": "mongorestore"},
+        {"letter": "C", "text": "Azure Storage Explorer"},
+        {"letter": "D", "text": "AzCopy"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "mongorestore is the correct tool for MongoDB migration to Azure Cosmos DB."
+    },
+    {
+      "id": 10,
+      "text": "You are developing an e-Commerce Web App. You want to use Azure Key Vault to ensure that sign-ins to the e-Commerce Web App are secured by using Azure App Service authentication and Azure Active Directory (AAD). What should you do on the e-Commerce Web App?",
+      "options": [
+        {"letter": "A", "text": "Run the az keyvault secret command."},
+        {"letter": "B", "text": "Enable Azure AD Connect."},
+        {"letter": "C", "text": "Enable Managed Service Identity (MSI)."},
+        {"letter": "D", "text": "Create an Azure AD service principal."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "A managed identity from Azure Active Directory allows your app to easily access other AAD-protected resources such as Azure Key Vault."
+    },
+    {
+      "id": 11,
+      "text": "Your Azure Active Directory Azure (Azure AD) tenant has an Azure subscription linked to it. Your developer has created a mobile application that obtains Azure AD access tokens using the OAuth 2 implicit grant type. The mobile application must be registered in Azure AD. You require a redirect URI from the developer for registration purposes.",
+      "options": [
+        {"letter": "A", "text": "No change required"},
+        {"letter": "B", "text": "a secret"},
+        {"letter": "C", "text": "a login hint"},
+        {"letter": "D", "text": "a client ID"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "For Native Applications you need to provide a Redirect URI, which Azure AD will use to return token responses."
+    },
+    {
+      "id": 12,
+      "text": "You are creating an Azure key vault using PowerShell. Objects deleted from the key vault must be kept for a set period of 90 days. Which two of the following parameters must be used in conjunction to meet the requirement?",
+      "options": [
+        {"letter": "A", "text": "EnabledForDeployment"},
+        {"letter": "B", "text": "EnablePurgeProtection"},
+        {"letter": "C", "text": "EnabledForTemplateDeployment"},
+        {"letter": "D", "text": "EnableSoftDelete"}
+      ],
+      "answer": "B,D",
+      "type": "drag_drop",
+      "explanation": "EnablePurgeProtection prevents the key vault from being permanently deleted before the soft-delete retention period has elapsed. EnableSoftDelete allows deleted vault and its contents to be retained and recoverable for the specified number of days."
+    },
+    {
+      "id": 13,
+      "text": "You have an Azure Active Directory (Azure AD) tenant. You want to implement multi-factor authentication by making use of a conditional access policy. The conditional access policy must be applied to all users when they access the Azure portal. Which three settings should you configure?",
+      "options": [
+        {"letter": "A", "text": "Users and groups"},
+        {"letter": "B", "text": "Cloud apps"},
+        {"letter": "C", "text": "Conditions"},
+        {"letter": "D", "text": "Grant"},
+        {"letter": "E", "text": "Session"}
+      ],
+      "answer": "A,B,D",
+      "type": "drag_drop",
+      "explanation": "The conditional access policy must be applied to Users and Groups, when users access the Azure portal (Microsoft Azure Management cloud app), and Access control must require multi-factor authentication when granting access."
+    },
+    {
+      "id": 14,
+      "text": "You manage an Azure SQL database that allows for Azure AD authentication. You need to make sure that database developers can connect to the SQL database via Microsoft SQL Server Management Studio (SSMS). You also need to make sure the developers use their on-premises Active Directory account for authentication. Your strategy should allow for authentication prompts to be kept to a minimum. Which of the following should you implement?",
+      "options": [
+        {"letter": "A", "text": "Azure AD token."},
+        {"letter": "B", "text": "Azure Multi-Factor authentication."},
+        {"letter": "C", "text": "Active Directory integrated authentication."},
+        {"letter": "D", "text": "OATH software tokens."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "Active Directory integrated authentication allows users to connect using their existing Windows credentials without additional prompts when logged in to Windows using Azure Active Directory credentials from a federated domain."
+    },
+    {
+      "id": 15,
+      "text": "You are developing an application to transfer data between on-premises file servers and Azure Blob storage. The application stores keys, secrets, and certificates in Azure Key Vault and makes use of the Azure Key Vault APIs. You want to configure the application to allow recovery of an accidental deletion of the key vault or key vault objects for 90 days after deletion. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Run the Add-AzKeyVaultKey cmdlet."},
+        {"letter": "B", "text": "Run the az keyvault update --enable-soft-delete true --enable-purge-protection true CLI."},
+        {"letter": "C", "text": "Implement virtual network service endpoints for Azure Key Vault."},
+        {"letter": "D", "text": "Run the az keyvault update --enable-soft-delete false CLI."}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "When soft-delete is enabled, resources marked as deleted resources are retained for a specified period (90 days by default). Purge protection can only be enabled once soft-delete is enabled and prevents purging until the retention period has passed."
+    },
+    {
+      "id": 16,
+      "text": "You have developed a Web App for your company. The Web App provides services and must run in multiple regions. You want to be notified whenever the Web App uses more than 85 percent of the available CPU cores over a 5 minute period. Your solution must minimize costs.",
+      "options": [
+        {"letter": "A", "text": "Configure Azure Monitor metrics alert with Percentage CPU condition"},
+        {"letter": "B", "text": "Use Application Insights availability tests"},
+        {"letter": "C", "text": "Implement Azure Service Health alerts"},
+        {"letter": "D", "text": "Use Log Analytics workspace alerts"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Configure Azure Monitor metrics alert with condition for Percentage CPU > 85% over 5-minute window size to minimize costs while monitoring CPU usage."
+    },
+    {
+      "id": 17,
+      "text": "You are configuring a web app that delivers streaming video to users. The application makes use of continuous integration and deployment. You need to ensure that the application is highly available and that the users' streaming experience is constant. You also want to configure the application to store data in a geographic location that is nearest to the user. Solution: You include the use of Azure Redis Cache in your design. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Azure Redis Cache does not provide geographic data storage optimization for streaming content."
+    },
+    {
+      "id": 18,
+      "text": "You are configuring a web app that delivers streaming video to users. The application makes use of continuous integration and deployment. You need to ensure that the application is highly available and that the users' streaming experience is constant. You also want to configure the application to store data in a geographic location that is nearest to the user. Solution: You include the use of an Azure Content Delivery Network (CDN) in your design. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Azure CDN stores content in edge locations closest to users for optimal streaming experience."
+    },
+    {
+      "id": 19,
+      "text": "You are configuring a web app that delivers streaming video to users. The application makes use of continuous integration and deployment. You need to ensure that the application is highly available and that the users' streaming experience is constant. You also want to configure the application to store data in a geographic location that is nearest to the user. Solution: You include the use of a Storage Area Network (SAN) in your design. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "SAN is not an Azure service for geographic content distribution. Use CDN instead."
+    },
+    {
+      "id": 20,
+      "text": "You develop a Web App on a tier DI app service plan. You notice that page load times increase during periods of peak traffic. You want to implement automatic scaling when CPU load is above 80 percent. Your solution must minimize costs. What should you do first?",
+      "options": [
+        {"letter": "A", "text": "Enable autoscaling on the Web App."},
+        {"letter": "B", "text": "Switch to the Premium App Service tier plan."},
+        {"letter": "C", "text": "Switch to the Standard App Service tier plan."},
+        {"letter": "D", "text": "Switch to the Azure App Services consumption plan."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "Configure the web app to the Standard App Service Tier. The Standard tier supports auto-scaling, and we should minimize the cost."
+    },
+    {
+      "id": 21,
+      "text": "Your company's Azure subscription includes an Azure Log Analytics workspace. Your company has a hundred on-premises servers that run either Windows Server 2012 R2 or Windows Server 2016, and is linked to the Azure Log Analytics workspace. The Azure Log Analytics workspace is set up to gather performance counters associated with security from these linked servers. You must configure alerts based on the information gathered by the Azure Log Analytics workspace. You have to make sure that alert rules allow for dimensions, and that alert creation time should be kept to a minimum. Furthermore, a single alert notification must be created when the alert is created and when the alert is resolved. You need to make use of the necessary signal type when creating the alert rules. Which of the following is the option you should use?",
+      "options": [
+        {"letter": "A", "text": "The Activity log signal type."},
+        {"letter": "B", "text": "The Application Log signal type."},
+        {"letter": "C", "text": "The Metric signal type."},
+        {"letter": "D", "text": "The Audit Log signal type."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "Metric alerts in Azure Monitor provide a way to get notified when one of your metrics cross a threshold. Metric alerts work on a range of multi-dimensional platform metrics, custom metrics, Application Insights standard and custom metrics."
+    },
+    {
+      "id": 22,
+      "text": "You are developing a .NET Core MVC application that allows customers to research independent holiday accommodation providers. You want to implement Azure Search to allow the application to search the index by using various criteria to locate documents related to accommodation. You want the application to allow customers to search the index by using regular expressions. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Configure the SearchMode property of the SearchParameters class."},
+        {"letter": "B", "text": "Configure the QueryType property of the SearchParameters class."},
+        {"letter": "C", "text": "Configure the Facets property of the SearchParameters class."},
+        {"letter": "D", "text": "Configure the Filter property of the SearchParameters class."}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "The SearchParameters.QueryType Property gets or sets a value that specifies the syntax of the search query. The default is 'simple'. Use 'full' if your query uses the Lucene query syntax which supports regular expressions."
+    },
+    {
+      "id": 23,
+      "text": "You are a developer at your company. You need to update the definitions for an existing Logic App. What should you use?",
+      "options": [
+        {"letter": "A", "text": "the Enterprise Integration Pack (EIP)"},
+        {"letter": "B", "text": "the Logic App Code View"},
+        {"letter": "C", "text": "the API Connections"},
+        {"letter": "D", "text": "the Logic Apps Designer"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Edit JSON in Azure portal using Logic App Code View to update logic app definitions."
+    },
+    {
+      "id": 24,
+      "text": "You are developing a solution for a public facing API. The API back end is hosted in an Azure App Service instance. You have implemented a RESTful service for the API back end. You must configure back-end authentication for the API Management service instance. Solution: You configure Basic gateway credentials for the Azure resource. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Authenticate with Basic policy for api-management works for Azure resource authentication."
+    },
+    {
+      "id": 25,
+      "text": "You are developing a solution for a public facing API. The API back end is hosted in an Azure App Service instance. You have implemented a RESTful service for the API back end. You must configure back-end authentication for the API Management service instance. Solution: You configure Client cert gateway credentials for the HTTP(s) endpoint. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Client Certificate authentication works for HTTP(s) endpoints."
+    },
+    {
+      "id": 26,
+      "text": "You are developing a solution for a public facing API. The API back end is hosted in an Azure App Service instance. You have implemented a RESTful service for the API back end. You must configure back-end authentication for the API Management service instance. Solution: You configure Basic gateway credentials for the HTTP(s) endpoint. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Basic authentication works for HTTP(s) endpoints."
+    },
+    {
+      "id": 27,
+      "text": "You are developing a solution for a public facing API. The API back end is hosted in an Azure App Service instance. You have implemented a RESTful service for the API back end. You must configure back-end authentication for the API Management service instance. Solution: You configure Client cert gateway credentials for the Azure resource. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Client Certificate authentication does not work for Azure resource authentication, only for HTTP(s) endpoints."
+    },
+    {
+      "id": 28,
+      "text": "You are developing a .NET Core MVC application that allows customers to research independent holiday accommodation providers. You want to implement Azure Search to allow the application to search the index by using various criteria to locate documents related to accommodation venues. You want the application to list holiday accommodation venues that fall within a specific price range and are within a specified distance to an airport. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Configure the SearchMode property of the SearchParameters class."},
+        {"letter": "B", "text": "Configure the QueryType property of the SearchParameters class."},
+        {"letter": "C", "text": "Configure the Facets property of the SearchParameters class."},
+        {"letter": "D", "text": "Configure the Filter property of the SearchParameters class."}
+      ],
+      "answer": "D",
+      "type": "multiple_choice",
+      "explanation": "The Filter property gets or sets the OData $filter expression to apply to the search query for filtering results."
+    },
+    {
+      "id": 29,
+      "text": "You are a developer at your company. You need to edit the workflows for an existing Logic App. What should you use?",
+      "options": [
+        {"letter": "A", "text": "the Enterprise Integration Pack (EIP)"},
+        {"letter": "B", "text": "the Logic App Code View"},
+        {"letter": "C", "text": "the API Connections"},
+        {"letter": "D", "text": "the Logic Apps Designer"}
+      ],
+      "answer": "D",
+      "type": "multiple_choice",
+      "explanation": "The Logic Apps Designer is a visual interface to edit workflows for existing Logic Apps, allowing definition of triggers, actions, and conditions."
+    },
+    {
+      "id": 30,
+      "text": "You are a developer for a company that provides a bookings management service in the tourism industry. You are implementing Azure Search for the tour agencies listed in your company's solution. You create the index in Azure Search. You now need to use the Azure Search .NET SDK to import the relevant data into the Azure Search service. Which three actions should you perform in sequence?",
+      "options": [
+        {"letter": "A", "text": "Create a SearchIndexClient object to connect to the search index."},
+        {"letter": "B", "text": "Create an IndexBatch that contains the documents which must be added."},
+        {"letter": "C", "text": "Call the Documents.Index method of the SearchIndexClient and pass the IndexBatch."},
+        {"letter": "D", "text": "Create a DataSource instance and set its Container property to the DataContainer."},
+        {"letter": "E", "text": "Set the DataSources property of the SearchServiceClient."}
+      ],
+      "answer": "A,B,C",
+      "type": "drag_drop",
+      "explanation": "First create SearchIndexClient, then create IndexBatch with documents, then call Documents.Index method to populate the index."
+    },
+    {
+      "id": 31,
+      "text": "You are developing an application that applies a set of governance policies for internal and external services, as well as for applications. You develop a stateful ASP.NET Core 2.1 web application named PolicyApp and deploy it to an Azure App Service Web App. The PolicyApp reacts to events from Azure Event Grid and performs policy actions based on those events. You have the following requirements: - Authentication events must be used to monitor users when they sign in and sign out. - All authentication events must be processed by PolicyApp. - Sign outs must be processed as fast as possible. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Create a new Azure Event Grid subscription for all authentication events. Use the subscription to process sign-out events."},
+        {"letter": "B", "text": "Create a separate Azure Event Grid handler for sign-in and sign-out events."},
+        {"letter": "C", "text": "Create separate Azure Event Grid topics and subscriptions for sign-in and sign-out events."},
+        {"letter": "D", "text": "Add a subject prefix to sign-out events. Create an Azure Event Grid subscription. Configure the subscription to use the subjectBeginsWith filter."}
+      ],
+      "answer": "C",
+      "type": "multiple_choice",
+      "explanation": "Create separate Azure Event Grid topics and subscriptions for sign-in and sign-out events to ensure sign-out events are processed as fast as possible with higher priority."
+    },
+    {
+      "id": 32,
+      "text": "You are developing a C++ application that compiles to a native application named process.exe. The application accepts images as input and returns images in one of the following image formats: GIF, PNG, or JPEG. You must deploy the application as an Azure Function. You need to configure the function and host json files.",
+      "options": [
+        {"letter": "A", "text": "Configure function.json with type 'http' and host.json with customHandler configuration"},
+        {"letter": "B", "text": "Configure function.json with type 'timerTrigger' and host.json with extensionBundle"},
+        {"letter": "C", "text": "Configure function.json with type 'blobTrigger' and host.json with version setting"},
+        {"letter": "D", "text": "Configure function.json with type 'eventGridTrigger' and host.json with logging configuration"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Custom handler configuration with defaultExecutablePath pointing to process.exe for native application deployment as Azure Function."
+    },
+    {
+      "id": 33,
+      "text": "You are developing an Azure Static Web app that contains training materials for a tool company. Each tool's training material is contained in a static web page that is linked from the tool's publicly available description page. A user must be authenticated using Azure AD prior to viewing training. You need to ensure that the user can view training material pages after authentication.",
+      "options": [
+        {"letter": "A", "text": "Configure routes to require authenticated role and set up 401 response override to redirect to login"},
+        {"letter": "B", "text": "Implement API management with JWT validation"},
+        {"letter": "C", "text": "Use Azure Front Door with WAF rules"},
+        {"letter": "D", "text": "Configure Azure CDN with token authentication"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Configure routes to require authenticated role and set up 401 response override to redirect to login for Azure Static Web Apps."
+    },
+    {
+      "id": 34,
+      "text": "You are authoring a set of nested Azure Resource Manager templates to deploy Azure resources. You author an Azure Resource Manager template named mainTemplate.json that contains linked templates. You add parameters to a parameters template file. You save all templates on a local device. You have requirements to store templates in Azure for later deployment, enable versioning, manage access with Azure RBAC, ensure read-only access, and allow users to deploy templates.",
+      "options": [
+        {"letter": "A", "text": "Use Azure Storage account to store templates"},
+        {"letter": "B", "text": "Use Azure DevOps repository"},
+        {"letter": "C", "text": "Use GitHub repository"},
+        {"letter": "D", "text": "Use Azure Container Registry"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use Azure Storage account to store templates with versioning and RBAC access control for template management."
+    },
+    {
+      "id": 35,
+      "text": "You are developing a service where customers can report news events from a browser using Azure Web PubSub. The service is implemented as an Azure Function App that uses the JSON WebSocket subprotocol to receive news events. You need to implement the bindings for the Azure Function App.",
+      "options": [
+        {"letter": "A", "text": "Use webPubSubTrigger binding for user message events"},
+        {"letter": "B", "text": "Use httpTrigger binding with WebSocket upgrade"},
+        {"letter": "C", "text": "Use eventGridTrigger binding for WebSocket events"},
+        {"letter": "D", "text": "Use serviceBusTrigger binding for message processing"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "WebPubSubTrigger binding for user message events in Azure Functions with Web PubSub service."
+    },
+    {
+      "id": 36,
+      "text": "You are building a software-as-a-service (SaaS) application that analyzes DNA data that will run on Azure virtual machines (VMs) in an availability zone. The data is stored on managed disks attached to the VM. The performance of the analysis is determined by the speed of the disk attached to the VM. Requirements: The application must be able to quickly revert to the previous day's data if a systemic error is detected. The application must minimize downtime in the case of an Azure datacenter outage.",
+      "options": [
+        {"letter": "A", "text": "Premium SSD with Zone-redundant storage (ZRS)"},
+        {"letter": "B", "text": "Standard SSD with Geo-redundant storage (GRS)"},
+        {"letter": "C", "text": "Standard HDD with Locally-redundant storage (LRS)"},
+        {"letter": "D", "text": "Premium SSD with Locally-redundant storage (LRS)"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Premium SSD for high performance workloads and ZRS for zone redundancy to handle datacenter outages."
+    },
+    {
+      "id": 37,
+      "text": "You are developing an application that includes two Docker containers. The application must meet requirements: The containers must not run as root. The containers must be deployed to Azure Container Instances using a YAML file. The containers must share a lifecycle, resources, local network, and storage volume. The storage volume must persist through container crashes. The storage volume must be deployed on stop or restart of the containers.",
+      "options": [
+        {"letter": "A", "text": "Container group with Empty directory volume"},
+        {"letter": "B", "text": "Container image with Azure file share"},
+        {"letter": "C", "text": "Service endpoint with Secret volume"},
+        {"letter": "D", "text": "Resource group with Git repo volume"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Container group for shared lifecycle and EmptyDirectory volume that persists through crashes and redeploys."
+    },
+    {
+      "id": 38,
+      "text": "You have a Dockerfile that builds a container image named image1. The container image and its base image are stored in separate repositories of an Azure Container registry named registry1. The codebase of image1 is stored in a GitHub repo. You plan to implement automatic updates to image1 whenever its base image is updated or an update to the main branch of the GitHub repo occurs.",
+      "options": [
+        {"letter": "A", "text": "Use ACR Tasks with context pointing to GitHub repository"},
+        {"letter": "B", "text": "Use Azure DevOps pipelines with container jobs"},
+        {"letter": "C", "text": "Use GitHub Actions with container registry login"},
+        {"letter": "D", "text": "Use Azure Container Instances with image pull policy"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use ACR Tasks with context pointing to GitHub repository for automatic builds on code changes and base image updates."
+    },
+    {
+      "id": 39,
+      "text": "You are implementing a software as a service (SaaS) ASP.NET Core web service that will run as an Azure Web App. The web service will use an on-premises SQL Server database for storage. The web service also includes a Weblob that processes data updates. Four customers will use the web service. Requirements: Each instance of the Weblob processes data for a single customer and must run as a singleton instance. Each deployment must be tested by using deployment slots prior to serving production data. Azure costs must be minimized. Azure resources must be located in an isolated network.",
+      "options": [
+        {"letter": "A", "text": "4 VM instances with Isolated pricing tier"},
+        {"letter": "B", "text": "2 VM instances with Standard pricing tier"},
+        {"letter": "C", "text": "8 VM instances with Premium pricing tier"},
+        {"letter": "D", "text": "16 VM instances with Consumption pricing tier"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "4 VM instances for four customers and Isolated tier for network isolation in App Service Environment while minimizing costs."
+    },
+    {
+      "id": 40,
+      "text": "You are a developer for a software as a service (SaaS) company that uses an Azure Function to process orders. The Azure Function currently runs on an Azure Function app that is triggered by an Azure Storage queue. You are preparing to migrate the Azure Function to Kubernetes using Kubernetes-based Event Driven Autoscaling (KEDA). You need to configure Kubernetes Custom Resource Definitions (CRD) for the Azure Function.",
+      "options": [
+        {"letter": "A", "text": "Deployment for function code, ScaledObject for polling interval, Secret for connection strings"},
+        {"letter": "B", "text": "ConfigMap for function code, Deployment for scaling, Service for networking"},
+        {"letter": "C", "text": "Secret for function code, HorizontalPodAutoscaler for scaling, Ingress for routing"},
+        {"letter": "D", "text": "PersistentVolume for storage, StatefulSet for state, ServiceAccount for identity"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Deployment for function code, ScaledObject for polling interval configuration, and Secret for connection strings in KEDA migration."
+    },
+    {
+      "id": 41,
+      "text": "You are creating a CLI script that creates an Azure web app and related services in Azure App Service. The web app uses variables for gitrepo and webappname. You need to automatically deploy code from GitHub to the newly created web app.",
+      "options": [
+        {"letter": "A", "text": "Create app service plan, create web app, then configure deployment source from GitHub"},
+        {"letter": "B", "text": "Create resource group, create storage account, then upload code package"},
+        {"letter": "C", "text": "Create virtual network, create web app, then configure FTP deployment"},
+        {"letter": "D", "text": "Create App Service Environment, create web app, then configure Docker container"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Create app service plan, create web app with the plan, then configure deployment source from GitHub for automatic code deployment."
+    },
+    {
+      "id": 42,
+      "text": "You develop a software as a service (SaaS) offering to manage photographs. Users upload photos to a web service which then stores the photos in Azure Storage Blob storage. The storage account type is General-purpose V2. When photos are uploaded, they must be processed to produce and save a mobile-friendly version of the image. The process to produce a mobile-friendly version of the image must start in less than one minute. Solution: Trigger the photo processing from Blob storage events. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Blob storage events alone may not guarantee processing within one minute. Use Azure Functions triggered by blob upload for reliable processing."
+    },
+    {
+      "id": 43,
+      "text": "You develop and deploy an Azure App Service API app to a Windows-hosted deployment slot named Development. You create additional deployment slots named Testing and Production. You enable auto swap on the Production deployment slot. You need to ensure that scripts run and resources are available before a swap operation occurs. Solution: Update the web.config file to include the applicationInitialization configuration element. Specify custom initialization actions to run the scripts. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "No"},
+        {"letter": "B", "text": "Yes"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "applicationInitialization configuration element in web.config enables custom warm-up actions before swap operations."
+    },
+    {
+      "id": 44,
+      "text": "You develop and deploy an Azure App Service API app to a Windows-hosted deployment slot named Development. You create additional deployment slots named Testing and Production. You enable auto swap on the Production deployment slot. You need to ensure that scripts run and resources are available before a swap operation occurs. Solution: Enable auto swap for the Testing slot. Deploy the app to the Testing slot. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "No"},
+        {"letter": "B", "text": "Yes"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Enabling auto swap for Testing slot doesn't ensure scripts run before swap. Use applicationInitialization instead."
+    },
+    {
+      "id": 45,
+      "text": "You develop and deploy an Azure App Service API app to a Windows-hosted deployment slot named Development. You create additional deployment slots named Testing and Production. You enable auto swap on the Production deployment slot. You need to ensure that scripts run and resources are available before a swap operation occurs. Solution: Disable auto swap. Update the app with a method named statuscheck to run the scripts. Re-enable auto swap and deploy the app to the Production slot. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "No"},
+        {"letter": "B", "text": "Yes"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Instead of manual method, use applicationInitialization for proper warm-up configuration."
+    },
+    {
+      "id": 46,
+      "text": "You develop a software as a service (SaaS) offering to manage photographs. Users upload photos to a web service which then stores the photos in Azure Storage Blob storage. The storage account type is General-purpose V2. When photos are uploaded, they must be processed to produce and save a mobile-friendly version of the image. The process to produce a mobile-friendly version of the image must start in less than one minute. Solution: Convert the Azure Storage account to a BlockBlobStorage storage account. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Converting storage account type doesn't solve the processing timing issue. Use Azure Functions triggered by blob upload."
+    },
+    {
+      "id": 47,
+      "text": "You are developing an Azure Web App. You configure TLS mutual authentication for the web app. You need to validate the client certificate in the web app.",
+      "options": [
+        {"letter": "A", "text": "Access client certificate from X-ARR-ClientCert header as base64 encoded value"},
+        {"letter": "B", "text": "Read client certificate from HTTP message body"},
+        {"letter": "C", "text": "Extract client certificate from URL query string"},
+        {"letter": "D", "text": "Retrieve client certificate from client cookie"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Client certificate is available in X-ARR-ClientCert request header as base64 encoded value for validation in App Service."
+    },
+    {
+      "id": 48,
+      "text": "You are developing a Docker/Go using Azure App Service Web App for Containers. You plan to run the container in an App Service on Linux. You identify a Docker container image to use. None of your current resource groups reside in a location that supports Linux. You must minimize the number of resource groups required. You need to create the application and perform an initial deployment.",
+      "options": [
+        {"letter": "A", "text": "Create resource group, then app service plan, then web app"},
+        {"letter": "B", "text": "Create web app, then container registry, then push image"},
+        {"letter": "C", "text": "Create app service plan, then resource group, then web app"},
+        {"letter": "D", "text": "Create container instance, then web app, then resource group"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Create resource group in supported region, then app service plan, then web app for container deployment in correct sequence."
+    },
+    {
+      "id": 49,
+      "text": "Fourth Coffee has an ASP.NET Core web app that runs in Docker. The app is mapped to the www.fourthcoffee.com domain. Fourth Coffee is migrating this application to Azure. You need to provision an App Service Web App to host this docker image and map the custom domain to the App Service web app.",
+      "options": [
+        {"letter": "A", "text": "Define variables, create web app, configure container, then add custom domain"},
+        {"letter": "B", "text": "Create web app, configure domain, then deploy container"},
+        {"letter": "C", "text": "Configure container registry, create web app, then map domain"},
+        {"letter": "D", "text": "Create resource group, map domain, then deploy web app"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Define variables, create web app, configure container settings, then add custom domain hostname in correct sequence."
+    },
+    {
+      "id": 50,
+      "text": "You are developing a serverless Java application on Azure. You create a new Azure Key Vault to work with secrets from a new Azure Functions application. The application must meet requirements: Reference the Azure Key Vault without requiring any changes to the Java code. Dynamically add and remove instances of the Azure Functions host based on the number of incoming application events. Ensure that instances are perpetually warm to avoid any cold starts. Connect to a VNet. Authentication to the Azure Key Vault instance must be removed if the Azure Function application is deleted.",
+      "options": [
+        {"letter": "A", "text": "Premium plan, system-assigned managed identity, Key Vault access policy"},
+        {"letter": "B", "text": "Consumption plan, user-assigned identity, Key Vault certificates"},
+        {"letter": "C", "text": "App Service plan, service principal, Key Vault secrets"},
+        {"letter": "D", "text": "Dedicated plan, shared access signature, Key Vault keys"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Premium plan for warm instances and VNET integration, system-assigned managed identity for automatic credential management, and access policy for Key Vault permissions."
+    },
+    {
+      "id": 51,
+      "text": "You develop a website. You plan to host the website in Azure. You expect the website to experience high traffic volumes after it is published. You must ensure that the website remains available and responsive while minimizing cost. You need to deploy the website. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Deploy the website to a virtual machine. Configure the virtual machine to automatically scale when the CPU load is high."},
+        {"letter": "B", "text": "Deploy the website to an App Service that uses the Shared service tier. Configure the App Service plan to automatically scale when the CPU load is high."},
+        {"letter": "C", "text": "Deploy the website to a virtual machine. Configure a Scale Set to increase the virtual machine instance count when the CPU load is high."},
+        {"letter": "D", "text": "Deploy the website to an App Service that uses the Standard service tier. Configure the App Service plan to automatically scale when the CPU load is high."}
+      ],
+      "answer": "D",
+      "type": "multiple_choice",
+      "explanation": "Standard App Service tier offers auto-scaling with 99.9% SLA at lower cost than Premium tier or VM-based solutions."
+    },
+    {
+      "id": 52,
+      "text": "A company is developing a Java web app. The web app code is hosted in a GitHub repository. The web app must be evaluated before it is moved to production. You must deploy the initial code release to a deployment slot named staging. You need to create the web app and deploy the code.",
+      "options": [
+        {"letter": "A", "text": "Create resource group, app service plan, web app, deployment slot, then configure deployment source"},
+        {"letter": "B", "text": "Create web app, deployment slot, resource group, then configure app service plan"},
+        {"letter": "C", "text": "Create app service plan, deployment slot, web app, then create resource group"},
+        {"letter": "D", "text": "Create deployment slot, web app, app service plan, then resource group"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Create resource group, app service plan, web app, deployment slot, then configure deployment source from GitHub in correct sequence."
+    },
+    {
+      "id": 53,
+      "text": "You have a web service that is used to pay for food deliveries. The web service uses Azure Cosmos DB as the data store. You plan to add a new feature that allows users to set a tip amount. The new feature requires that a property named tip on the document in Cosmos DB must be present and contain a numeric value. There are many existing websites and mobile apps that use the web service that will not be updated to set the tip property for some time.",
+      "options": [
+        {"letter": "A", "text": "Use Cosmos DB trigger to ensure tip property exists and set default value if missing"},
+        {"letter": "B", "text": "Update all existing applications to include tip property"},
+        {"letter": "C", "text": "Create a new collection for documents with tip property"},
+        {"letter": "D", "text": "Use Azure Functions to migrate all existing documents"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use Cosmos DB trigger to ensure tip property exists and set default value if missing for backward compatibility."
+    },
+    {
+      "id": 54,
+      "text": "You develop an HTTP triggered Azure Function app to process Azure Storage blob data. The app is triggered using an output binding on the blob. The app continues to time out after four minutes. The app must process the blob data. Solution: Use the Durable Function async pattern to process the blob data. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Durable Functions async pattern handles long-running processes beyond the 4-minute timeout limit."
+    },
+    {
+      "id": 55,
+      "text": "You develop an HTTP triggered Azure Function app to process Azure Storage blob data. The app is triggered using an output binding on the blob. The app continues to time out after four minutes. The app must process the blob data. Solution: Pass the HTTP trigger payload into an Azure Service Bus queue to be processed by a queue trigger function and return an immediate HTTP success response. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Queue-based processing allows immediate HTTP response while processing happens asynchronously."
+    },
+    {
+      "id": 56,
+      "text": "You develop an HTTP triggered Azure Function app to process Azure Storage blob data. The app is triggered using an output binding on the blob. The app continues to time out after four minutes. The app must process the blob data. Solution: Configure the app to use an App Service hosting plan and enable the Always On setting. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Always On prevents cold starts but doesn't solve the 4-minute timeout issue for HTTP triggers."
+    },
+    {
+      "id": 57,
+      "text": "You develop a software as a service (SaaS) offering to manage photographs. Users upload photos to a web service which then stores the photos in Azure Storage Blob storage. The storage account type is General-purpose V2. When photos are uploaded, they must be processed to produce and save a mobile-friendly version of the image. The process to produce a mobile-friendly version of the image must start in less than one minute. Solution: Move photo processing to an Azure Function triggered from the blob upload. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Azure Functions triggered by blob storage events provide reliable processing within required timeframes."
+    },
+    {
+      "id": 58,
+      "text": "You are developing an application that uses Azure Blob storage. The application must read the transaction logs of all the changes that occur to the blobs and the blob metadata in the storage account for auditing purposes. The changes must be in the order in which they occurred, include only create, update, delete, and copy operations and be retained for compliance reasons. You need to process the transaction logs asynchronously. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Process all Azure Blob storage events by using Azure Event Grid with a subscriber Azure Function app."},
+        {"letter": "B", "text": "Enable the change feed on the storage account and process all changes for available events."},
+        {"letter": "C", "text": "Process all Azure Storage Analytics logs for successful blob events."},
+        {"letter": "D", "text": "Use the Azure Monitor HTTP Data Collector API and scan the request body for successful blob events."}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Change feed provides ordered, guaranteed, durable, immutable transaction logs of all blob changes for auditing."
+    },
+    {
+      "id": 59,
+      "text": "You plan to create a Docker image that runs an ASP.NET Core application named ContosoApp. You have a setup script named setupScript.ps1 and a series of application files including ContosoApp.dll. You need to create a Dockerfile document that meets requirements: Call setupScripts.ps1 when the container is built. Run ContosoApp.dll when the container starts.",
+      "options": [
+        {"letter": "A", "text": "Use ASP.NET Core base image, set working directory, copy files, run setup script, then specify startup command"},
+        {"letter": "B", "text": "Use Windows base image, install .NET Core, copy files, then run setup script"},
+        {"letter": "C", "text": "Use .NET Core runtime image, copy DLL, then run application"},
+        {"letter": "D", "text": "Use PowerShell base image, run setup script, then copy application files"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use ASP.NET Core base image, set working directory, copy files, run setup script during build, and specify startup command for ContosoApp.dll."
+    },
+    {
+      "id": 60,
+      "text": "You are developing an Azure Function App that processes images that are uploaded to an Azure Blob container. Images must be processed as quickly as possible after they are uploaded, and the solution must minimize latency. You create code to process images when the Function App is triggered. You need to configure the Function App. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Use an App Service plan. Configure the Function App to use an Azure Blob Storage input trigger."},
+        {"letter": "B", "text": "Use a Consumption plan. Configure the Function App to use an Azure Blob Storage trigger."},
+        {"letter": "C", "text": "Use a Consumption plan. Configure the Function App to use a Timer trigger."},
+        {"letter": "D", "text": "Use an App Service plan. Configure the Function App to use an Azure Blob Storage trigger."},
+        {"letter": "E", "text": "Use a Consumption plan. Configure the Function App to use an Azure Blob Storage input trigger."}
+      ],
+      "answer": "D",
+      "type": "multiple_choice",
+      "explanation": "App Service plan with Always On prevents cold starts and ensures immediate processing of new blobs, minimizing latency."
+    },
+    {
+      "id": 61,
+      "text": "You are configuring a new development environment for a Java application. The environment requires a Virtual Machine Scale Set (VMSS), several storage accounts, and networking components. The VMSS must not be created until the storage accounts have been successfully created and an associated load balancer and virtual network is configured.",
+      "options": [
+        {"letter": "A", "text": "Use copyIndex for multiple storage accounts, copy element for dynamic count, and dependsOn for dependencies"},
+        {"letter": "B", "text": "Use variables for storage accounts, parameters for VMSS, and outputs for networking"},
+        {"letter": "C", "text": "Use resources array for all components, conditions for validation, and templates for reuse"},
+        {"letter": "D", "text": "Use nested templates for storage, linked templates for VMSS, and modules for networking"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use copyIndex for multiple storage accounts, copy element for dynamic resource count, and dependsOn for VMSS creation dependencies in ARM template."
+    },
+    {
+      "id": 62,
+      "text": "You are developing an Azure Function App by using Visual Studio. The app will process orders input by an Azure Web App. The web app places the order information into Azure Queue Storage. You need to review the Azure Function App code.",
+      "options": [
+        {"letter": "A", "text": "Function retries up to 5 times, processes batches concurrently, and outputs to Azure Table Storage"},
+        {"letter": "B", "text": "Function processes orders sequentially, has no retry logic, and outputs to Blob Storage"},
+        {"letter": "C", "text": "Function uses exponential backoff, processes single messages, and outputs to Cosmos DB"},
+        {"letter": "D", "text": "Function has infinite retries, processes in batches, and outputs to Event Hubs"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Function retries up to 5 times, processes batches concurrently, and outputs to Azure Table Storage based on queue trigger configuration."
+    },
+    {
+      "id": 63,
+      "text": "You are developing a solution for a hospital to support use cases: The most recent patient status details must be retrieved even if multiple users in different locations have updated the patient record. Patient health monitoring data retrieved must be the current version or the prior version. After a patient is discharged and all charges have been assessed, the patient billing record contains the final charges. You provision a Cosmos DB NoSQL database and set the default consistency level for the database account to Strong. You need to minimize latency and any impact to the availability of the solution. You must override the default consistency level at the query level to meet the required consistency guarantees.",
+      "options": [
+        {"letter": "A", "text": "Strong for latest data, Bounded Staleness for version control, Eventual for final billing"},
+        {"letter": "B", "text": "Strong for all queries to ensure data accuracy"},
+        {"letter": "C", "text": "Eventual for all queries to maximize performance"},
+        {"letter": "D", "text": "Bounded Staleness for all queries to balance consistency and performance"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Strong for latest data, Bounded Staleness for version control with one version behind, Eventual for final billing data to optimize performance."
+    },
+    {
+      "id": 64,
+      "text": "You are configuring a development environment for your team. You deploy the latest Visual Studio image from the Azure Marketplace to your Azure subscription. The development environment requires several software development kits (SDKs) and third-party components to support application development across the organization. You install and customize the deployed virtual machine (VM) for your development team. The customized VM must be saved to allow provisioning of a new team member development environment.",
+      "options": [
+        {"letter": "A", "text": "Use Azure PowerShell to generalize VM and Azure Blob Storage to store custom images"},
+        {"letter": "B", "text": "Use Azure CLI to capture VM and Azure Files to store image"},
+        {"letter": "C", "text": "Use Azure Portal to export VM and Storage Account to save VHD"},
+        {"letter": "D", "text": "Use Azure Resource Manager to template VM and GitHub to store configuration"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use Azure PowerShell to generalize VM and Azure Blob Storage to store custom images for future provisioning of development environments."
+    },
+    {
+      "id": 65,
+      "text": "You are preparing to deploy a website to an Azure Web App from a GitHub repository. The website includes static content generated by a script. You plan to use the Azure Web App continuous deployment feature. You need to run the static generation script before the website starts serving traffic.",
+      "options": [
+        {"letter": "A", "text": "Add the path to the static content generation tool to WEBSITE_RUN_FROM_PACKAGE setting in the host.json file."},
+        {"letter": "B", "text": "Add a PreBuild target in the websites csproj project file that runs the static content generation script."},
+        {"letter": "C", "text": "Create a file named run.cmd in the folder /run that calls a script which generates the static content and deploys the website."},
+        {"letter": "D", "text": "Create a file named .deployment in the root of the repository that calls a script which generates the static content and deploys the website."}
+      ],
+      "answer": "B,D",
+      "type": "drag_drop",
+      "explanation": "PreBuild target in csproj or .deployment file can run scripts during deployment process before the website starts serving traffic."
+    },
+    {
+      "id": 66,
+      "text": "You are developing an application to use Azure Blob storage. You have configured Azure Blob storage to include change feeds. A copy of your storage account must be created in another region. Data must be copied from the current storage account to the new storage account directly between the storage servers.",
+      "options": [
+        {"letter": "A", "text": "Export and modify ARM template for new storage account, deploy it, then use AZCopy for data transfer"},
+        {"letter": "B", "text": "Use Azure Data Factory to copy data between storage accounts"},
+        {"letter": "C", "text": "Use Storage Explorer to manually copy blobs to new region"},
+        {"letter": "D", "text": "Use blob snapshot and restore to new region"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Export and modify ARM template for new storage account in target region, deploy it, then use AZCopy for efficient data transfer between storage servers."
+    },
+    {
+      "id": 67,
+      "text": "You are preparing to deploy an Azure virtual machine (VM)-based application. The VMs that run the application have requirements: When a VM is provisioned the firewall must be automatically configured before it can access Azure resources. Supporting services must be installed by using an Azure PowerShell script that is stored in Azure Storage.",
+      "options": [
+        {"letter": "A", "text": "Run Command for firewall configuration, Custom Script Extension for script execution"},
+        {"letter": "B", "text": "Serial console for firewall, Hybrid Runbook Worker for scripts"},
+        {"letter": "C", "text": "Azure Automation for firewall, VM extensions for scripts"},
+        {"letter": "D", "text": "Network Security Groups for firewall, Azure Functions for scripts"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Run Command for firewall configuration on running VMs, Custom Script Extension for script execution during provisioning from Azure Storage."
+    },
+    {
+      "id": 68,
+      "text": "A company is developing a Node.js web app. The web app code is hosted in a GitHub repository. The web app must be reviewed before it is moved to production. You must deploy the initial code release to a deployment slot named review. You need to create the web app and deploy the code.",
+      "options": [
+        {"letter": "A", "text": "Use PowerShell cmdlets to create resource group, app service plan, web app, deployment slot, and configure deployment"},
+        {"letter": "B", "text": "Use Azure CLI to create web app, then configure deployment slot and GitHub integration"},
+        {"letter": "C", "text": "Use Azure Portal to create all resources and configure continuous deployment"},
+        {"letter": "D", "text": "Use ARM template to deploy all resources and slot configuration"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use PowerShell cmdlets to create resource group, app service plan, web app, deployment slot, and configure deployment from GitHub repository."
+    },
+    {
+      "id": 69,
+      "text": "You are developing an application that needs access to an Azure virtual machine (VM). The access lifecycle for the application must be associated with the VM service instance. You need to enable managed identity for the VM.",
+      "options": [
+        {"letter": "A", "text": "Use -IdentityType SystemAssigned parameter with Update-AzVM"},
+        {"letter": "B", "text": "Use -IdentityId UserAssigned parameter with New-AzVM"},
+        {"letter": "C", "text": "Use az vm identity assign command with --identities parameter"},
+        {"letter": "D", "text": "Use Set-AzVM -IdentityEnabled $true"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use -IdentityType SystemAssigned parameter with Update-AzVM to enable system-assigned managed identity tied to the VM instance."
+    },
+    {
+      "id": 70,
+      "text": "You develop a software as a service (SaaS) offering to manage photographs. Users upload photos to a web service which then stores the photos in Azure Storage Blob storage. The storage account type is General-purpose V2. When photos are uploaded, they must be processed to produce and save a mobile-friendly version of the image. The process to produce a mobile-friendly version of the image must start in less than one minute. Solution: Create an Azure Function app that uses the Consumption hosting model and that is triggered from the blob upload. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Consumption plan can cause delays of several minutes for function triggering. Use App Service plan for low latency processing requirements."
+    },
+    {
+      "id": 71,
+      "text": "You develop and deploy an Azure App Service API app to a Windows-hosted deployment slot named Development. You create additional deployment slots named Testing and Production. You enable auto swap on the Production deployment slot. You need to ensure that scripts run and resources are available before a swap operation occurs. Solution: Update the app with a method named statuscheck to run the scripts. Update the app settings for the app. Set the WEBSITE_SWAP_WARMUP_PING_PATH and WEBSITE_SWAP_WARMUP_PING_STATUSES with a path to the new method and appropriate response codes. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "No"},
+        {"letter": "B", "text": "Yes"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "WEBSITE_SWAP_WARMUP_PING_PATH and WEBSITE_SWAP_WARMUP_PING_STATUSES app settings configure custom warm-up behavior for slot swaps with specified endpoint and status codes."
+    },
+    {
+      "id": 72,
+      "text": "You create a PowerShell script for log alerts. For each of the following statements, select Yes if the statement is true.",
+      "options": [
+        {"letter": "A", "text": "A log alert is created that sends an email when the CPU percentage is above 60 percent for five minutes."},
+        {"letter": "B", "text": "A log alert is created that sends an email when the number of virtual machine heartbeats in the past hour is less than five."},
+        {"letter": "C", "text": "The log alert is scheduled to run every two hours."}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "The script creates a heartbeat alert (not CPU) that triggers when heartbeats are less than five in the past hour, with 60-minute frequency (not 2 hours)."
+    },
+    {
+      "id": 73,
+      "text": "You are developing an Azure Function app. The app must meet requirements: Enable developers to write the functions by using the Rust language. Declaratively connect to an Azure Blob Storage account.",
+      "options": [
+        {"letter": "A", "text": "Custom handlers for Rust language, extension bundles for declarative bindings"},
+        {"letter": "B", "text": "Runtime stack for custom languages, triggers for Blob storage"},
+        {"letter": "C", "text": "Hosting plan for any language, policies for storage connections"},
+        {"letter": "D", "text": "Docker containers for Rust, environment variables for storage"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Custom handlers support any language like Rust, extension bundles provide declarative bindings for Azure services like Blob Storage."
+    },
+    {
+      "id": 74,
+      "text": "You are developing an ASP.NET Core web application. You plan to deploy the application to Azure Web App for Containers. The application needs to store runtime diagnostic data that must be persisted across application restarts.",
+      "options": [
+        {"letter": "A", "text": "Set WEBSITES_ENABLE_APP_SERVICE_STORAGE to enable persistent storage in /home directory"},
+        {"letter": "B", "text": "Use LOCALAPPDATA environment variable for temporary storage"},
+        {"letter": "C", "text": "Enable WEBSITE_LOCALCACHE_ENABLED for local caching"},
+        {"letter": "D", "text": "Configure DOTNET_HOSTING_OPTIMIZATION_CACHE for optimization"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "WEBSITES_ENABLE_APP_SERVICE_STORAGE enables persistent storage in /home directory that persists across application restarts in Web App for Containers."
+    },
+    {
+      "id": 75,
+      "text": "You are developing a web app that is protected by Azure Web Application Firewall (WAF). All traffic to the web app is routed through an Azure Application Gateway instance that is used by multiple web apps. The web app address is contoso.azurewebsites.net. All traffic must be secured with SSL. The Azure Application Gateway instance is used by multiple web apps. You need to configure the Azure Application Gateway for the web app.",
+      "options": [
+        {"letter": "A", "text": "In the Azure Application Gateway's HTTP setting, enable the Use for App service setting."},
+        {"letter": "B", "text": "Convert the web app to run in an Azure App service environment (ASE)."},
+        {"letter": "C", "text": "Add an authentication certificate for contoso.azurewebsites.net to the Azure Application Gateway."},
+        {"letter": "D", "text": "In the Azure Application Gateway's HTTP setting, set the value of the Override backend path option to contoso22.azurewebsites.net."}
+      ],
+      "answer": "A,D",
+      "type": "drag_drop",
+      "explanation": "Use for App service setting and Override backend path for proper App Service integration with Application Gateway and SSL termination."
+    },
+    {
+      "id": 76,
+      "text": "You develop a software as a service (SaaS) offering to manage photographs. Users upload photos to a web service which then stores the photos in Azure Storage Blob storage. The storage account type is General-purpose V2. When photos are uploaded, they must be processed to produce and save a mobile-friendly version of the image. The process to produce a mobile-friendly version of the image must start in less than one minute. Solution: Use the Azure Blob Storage change feed to trigger photo processing. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Change feed is organized into hourly segments and not suitable for sub-minute processing. Use blob storage events with Functions for immediate processing."
+    },
+    {
+      "id": 77,
+      "text": "You are developing a web application that runs as an Azure Web App. The web application stores data in Azure SQL Database and stores files in an Azure Storage account. The web application makes HTTP requests to external services as part of normal operations. The web application is instrumented with Application Insights. The external services are OpenTelemetry compliant. You need to ensure that the customer ID of the signed in user is associated with all operations throughout the overall system. What should you do?",
+      "options": [
+        {"letter": "A", "text": "Add the customer ID for the signed in user to the CorrelationContext in the web application"},
+        {"letter": "B", "text": "On the current SpanContext, set the Traceld to the customer ID for the signed in user"},
+        {"letter": "C", "text": "Set the header Ocp-Apim-Trace to the customer ID for the signed in user"},
+        {"letter": "D", "text": "Create a new SpanContext with the TraceFlags value set to the customer ID for the signed in user"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "CorrelationContext associates contextual information with requests as they flow through distributed systems for end-to-end tracking across services."
+    },
+    {
+      "id": 78,
+      "text": "You are developing an Azure Function App. You develop code by using a language that is not supported by the Azure Function App host. The code language supports HTTP primitives. You must deploy the code to a production Azure Function App environment.",
+      "options": [
+        {"letter": "A", "text": "Configure publish as Code, runtime stack as Custom Handler, version as custom"},
+        {"letter": "B", "text": "Configure publish as Docker Container, runtime stack as Node.js, version as LTS"},
+        {"letter": "C", "text": "Configure publish as Code, runtime stack as Python, version as 3.9"},
+        {"letter": "D", "text": "Configure publish as Docker Container, runtime stack as Custom Handler, version as custom"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Custom Handler configuration with publish as Code, runtime stack as Custom Handler, and custom version for unsupported languages that support HTTP primitives."
+    },
+    {
+      "id": 79,
+      "text": "You provision virtual machines (VMs) as development environments. One VM does not start. The VM is stuck in a Windows update process. You attach the OS disk for the affected VM to a recovery VM. You need to correct the issue.",
+      "options": [
+        {"letter": "A", "text": "Use DISM to identify and remove pending update packages from attached OS disk"},
+        {"letter": "B", "text": "Use System File Checker to repair system files on the attached disk"},
+        {"letter": "C", "text": "Use CHKDSK to check and repair disk errors on the attached disk"},
+        {"letter": "D", "text": "Use Windows Recovery Environment to reset the VM configuration"}
+      ],
+      "answer": "A",
+      "type": "multiple_choice",
+      "explanation": "Use DISM to identify and remove pending update packages from attached OS disk to resolve startup issues caused by stuck Windows updates."
+    },
+    {
+      "id": 80,
+      "text": "You develop an HTTP triggered Azure Function app to process Azure Storage blob data. The app is triggered using an output binding on the blob. The app continues to time out after four minutes. The app must process the blob data. Solution: Update the functionTimeout property of the host.json project file to 10 minutes. Does the solution meet the goal?",
+      "options": [
+        {"letter": "A", "text": "Yes"},
+        {"letter": "B", "text": "No"}
+      ],
+      "answer": "B",
+      "type": "multiple_choice",
+      "explanation": "Increasing timeout doesn't solve the fundamental issue for HTTP triggers. Use queue-based processing or Durable Functions for long-running operations instead."
+    }
+]
